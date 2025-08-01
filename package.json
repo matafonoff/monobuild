@@ -1,0 +1,49 @@
+{
+    "name": "@xelbera/monobuild",
+    "description": "A blazing-fast CLI tool for incremental monorepo builds, supporting Angular, Nx, Yarn workspaces, and more — with dependency-aware sorting, build caching, and customizable build commands.",
+    "license": "MIT",
+    "version": "0.1.1",
+    "type": "module",
+    "main": "dist/index.js",
+    "packageManager": "yarn@1.22.22",
+    "repository": {
+        "type": "github",
+        "url": "https://github.com/matafonoff/monobuild"
+    },
+    "keywords": [
+        "monorepo",
+        "builder",
+        "incremental",
+        "dependency-graph",
+        "angular",
+        "nx",
+        "yarn workspaces",
+        "npm",
+        "cli",
+        "build tool",
+        "typescript",
+        "nodejs"
+    ],
+    "author": "Stepan Matafonov",
+    "bin": {
+        "monobuild": "./dist/index.mjs"
+    },
+    "scripts": {
+        "clear": "rm -rf dist",
+        "prebuild": "yarn clear",
+        "build": "tsc",
+        "postbuild": "chmod +x dist/index.mjs",
+        "watch": "tsc --watch",
+        "prestart": "yarn build",
+        "start": "node dist/index.js",
+        "prepublish": "yarn build"
+    },
+    "devDependencies": {
+        "@types/node": "^24.1.0",
+        "typescript": "^5.3.3"
+    },
+    "dependencies": {
+        "commander": "^14.0.0",
+        "fast-glob": "^3.3.3"
+    }
+}
